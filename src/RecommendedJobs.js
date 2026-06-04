@@ -8,6 +8,7 @@ function RecommendedJobs() {
   const [analysisJob, setAnalysisJob] = useState(null);
   const [pendingSelectionContext, setPendingSelectionContext] = useState(null); // { job, actionType: 'apply' | 'analyze' }
   const [appliedJobIds, setAppliedJobIds] = useState(new Set());
+  const [applicationStatuses, setApplicationStatuses] = useState({});
 
   useEffect(() => {
     fetchRecommendations();
@@ -35,6 +36,8 @@ function RecommendedJobs() {
   const fetchRecommendations = async () => {
     setLoading(true);
     try {
+      const { data: { user } } = await supabase.auth.getUser();
+
       const { data: allJobs, error: jobsError } = await supabase
         .from("jobs")
         .select("*")
@@ -48,6 +51,24 @@ function RecommendedJobs() {
             : (typeof job.skills_required === 'string' ? job.skills_required.split(',').map(s => s.trim()) : [])
         }));
         setJobs(sortedJobs);
+      }
+
+      if (user) {
+        const { data: apps } = await supabase
+          .from("applications")
+          .select("job_id, status")
+          .eq("student_id", user.id);
+        
+        if (apps) {
+          const statusMap = {};
+          const appliedSet = new Set();
+          apps.forEach(app => {
+            statusMap[app.job_id] = app.status;
+            appliedSet.add(app.job_id);
+          });
+          setApplicationStatuses(statusMap);
+          setAppliedJobIds(appliedSet);
+        }
       }
     } catch (err) {
       console.error("Fetch Error:", err);
@@ -81,6 +102,7 @@ function RecommendedJobs() {
 
     if (!error) {
       setAppliedJobIds(prev => new Set(prev).add(job.id));
+      setApplicationStatuses(prev => ({ ...prev, [job.id]: 'Pending' }));
       alert(`Application successfully tracked internally using ${resumeUrl ? 'selected resume' : 'default profile'}!`);
     } else {
       alert("Error tracking application: " + error.message);
@@ -284,12 +306,14 @@ function RecommendedJobs() {
                 </div>
               </div>
                 <div style={{ 
-                  color: job.matchPercentage ? (job.matchPercentage >= 70 ? "var(--accent-emerald)" : "var(--accent-amber)") : (appliedJobIds.has(job.id) ? "var(--accent-emerald)" : "var(--accent-amber)"),
+                  color: applicationStatuses[job.id] === 'Selected' ? "var(--accent-emerald)" : applicationStatuses[job.id] === 'Rejected' ? "var(--accent-rose)" : applicationStatuses[job.id] === 'Pending' ? "var(--accent-amber)" : job.matchPercentage ? (job.matchPercentage >= 70 ? "var(--accent-emerald)" : "var(--accent-amber)") : "var(--text-muted)",
                   fontSize: "1.2rem", fontWeight: "800"
                 }}>
-                  {job.matchPercentage ? `${job.matchPercentage}%` : (appliedJobIds.has(job.id) ? "Logged" : "Pending")}
+                  {applicationStatuses[job.id] ? applicationStatuses[job.id] : (job.matchPercentage ? `${job.matchPercentage}%` : "Pending")}
                 </div>
-                <p style={{ fontSize: "0.65rem", color: "var(--text-muted)", textTransform: "uppercase" }}>{job.matchPercentage || appliedJobIds.has(job.id) ? "Status" : "AI Rank"}</p>
+                <p style={{ fontSize: "0.65rem", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  {applicationStatuses[job.id] ? "Your Status" : (job.matchPercentage ? "Match Score" : "AI Rank")}
+                </p>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", fontSize: "0.85rem", color: "var(--text-muted)" }}>

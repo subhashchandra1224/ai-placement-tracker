@@ -37,17 +37,25 @@ export default function AdminApplications() {
   };
 
   const handleUpdateStatus = async (appId, newStatus) => {
-    const { error } = await supabase
-      .from("applications")
-      .update({ status: newStatus })
-      .eq("id", appId);
+    try {
+      const { data, error } = await supabase
+        .from("applications")
+        .update({ status: newStatus })
+        .eq("id", appId)
+        .select();
 
-    if (error) {
-      alert("Failed to update status: " + error.message);
-    } else {
-      setApplications(applications.map(app => 
-        app.id === appId ? { ...app, status: newStatus } : app
-      ));
+      if (error) {
+        alert("Failed to update status: " + error.message);
+      } else if (!data || data.length === 0) {
+        alert("Warning: Your Admin account is blocked by Supabase security policies! No data was saved.");
+      } else {
+        setApplications(applications.map(app => 
+          app.id === appId ? { ...app, status: newStatus } : app
+        ));
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error: " + err.message);
     }
   };
 

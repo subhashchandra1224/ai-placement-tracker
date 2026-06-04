@@ -1,70 +1,68 @@
-# Getting Started with Create React App
+# AI-Powered Internship & Placement Tracking System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> An intelligent, full-stack web platform designed to streamline internship and placement workflows for academic institutions using Natural Language Processing for skill-matching and recommendations.
 
-## Available Scripts
+## 📌 Overview
+Managing campus placements and internships can be a massive administrative bottleneck. This platform solves that problem by bridging the gap between students, administrators, and potential employers. By leveraging AI-based resume parsing, the system automatically extracts skills and intelligently matches candidates with suitable job opportunities, ensuring an efficient and transparent hiring workflow.
 
-In the project directory, you can run:
+## ✨ Key Features
+- **Smart Resume Parsing:** Utilizes NLP techniques to automatically extract student skills, experience, and educational background from uploaded resumes.
+- **AI Recommendation Engine:** Ranks and suggests relevant internship/job opportunities to students based on an automated skill-matching algorithm.
+- **Application Tracking Dashboard:** A centralized, intuitive interface for students to track application statuses and for administrators to monitor overall placement metrics.
+- **Role-Based Access Control:** Secure portals tailored specifically for students and administrators to manage their respective workflows.
 
-### `npm start`
+## 💻 Technology Stack
+- **Frontend:** React.js, HTML5, CSS3
+- **Backend:** Node.js, Express.js
+- **Database / Auth:** Supabase (PostgreSQL)
+- **AI / Data Science:** Natural Language Processing (NLP), Python (for parsing logic)
+- **Other Tools:** GitHub, VS Code
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🏗️ Architecture & Flow
+1. **Student Registration:** Students upload their resumes to the platform.
+2. **Data Extraction:** The backend NLP module parses the document and extracts key skills.
+3. **Job Matching:** The recommendation module queries the Supabase database to match student skills against active job descriptions.
+4. **Dashboard Updates:** Students view ranked job recommendations and track their applications in real-time.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 Installation and Setup
+Follow these steps to run the project locally.
 
-### `npm test`
+### Prerequisites
+- Node.js installed on your machine.
+- A Supabase account and project setup.
+- Python (if the NLP module runs as a separate microservice/script).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Steps
+```bash
+# 1. Clone the repository
+git clone https://github.com/subhashchandra1224/ai-placement-tracker.git
 
-### `npm run build`
+# 2. Navigate to the project directory
+cd ai-placement-tracker
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# 3. Install backend dependencies
+cd backend
+npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# 4. Install frontend dependencies
+cd ../frontend
+npm install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 5. Set up Environment Variables
+# Create a .env file in both frontend and backend directories and add your Supabase keys.
+# (e.g., SUPABASE_URL=your_url, SUPABASE_ANON_KEY=your_key)
 
-### `npm run eject`
+# 6. Start the development servers
+# In the backend folder:
+npm run dev
+# In the frontend folder:
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🔮 Future Enhancements
+- [ ] Integrate real-time email notifications for application status updates.
+- [ ] Enhance the NLP model to recognize semantic similarities between different skill terminologies.
+- [ ] Implement an analytics dashboard for administrators to generate placement reports.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+*Developed by [Subhash Kundurthy](https://github.com/subhashchandra1224)*
